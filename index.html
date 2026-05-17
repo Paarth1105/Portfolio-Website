@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parth Pande — Portfolio</title>
+
+  <!-- SEO / Social -->
+  <meta name="description" content="Portfolio of Parth Pande - Full Stack Developer specializing in Vue.js, Python, and IoT solutions.">
+  <meta name="keywords" content="Parth Pande, portfolio, Vue.js, Python, full stack developer, IoT, leak test UI">
+  <meta name="author" content="Parth Pande">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Preconnect & Font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide icons (used for lightweight svg icons) -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tiny reset + custom styles -->
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --accent1:#7c3aed;
+      --accent2:#06b6d4;
+      --primary: linear-gradient(90deg,var(--accent1),var(--accent2));
+      --accent-plain:#2563eb;
+      --glass-border: rgba(255,255,255,0.06);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.06), transparent),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(6,182,212,0.04), transparent),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      scroll-behavior:smooth;
+      padding-bottom:60px;
+    }
+
+    /* container */
+    .container{max-width:1200px;margin:0 auto;padding:0 20px;}
+
+    /* header */
+    header{
+      position:sticky;top:12px;z-index:60;backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px; margin: 0 20px; display:flex; align-items:center; justify-content:space-between;
+      padding:10px 18px; box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .brand{display:flex; align-items:center; gap:12px;}
+    .logo{
+      width:48px;height:48px;border-radius:10px;
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      display:flex; align-items:center; justify-content:center; font-weight:800;
+      font-size:16px; color:white; box-shadow: 0 8px 30px rgba(6,182,212,0.06); flex:0 0 48px;
+    }
+    header nav{display:flex; gap:18px; align-items:center; font-weight:600;}
+    header a{color:rgba(230,238,248,0.9); text-decoration:none; padding:6px 8px; border-radius:8px;}
+    header a:hover{background: rgba(255,255,255,0.02); color:white}
+    .controls{display:flex; gap:8px; align-items:center;}
+    .icon-btn{background:transparent;border:1px solid rgba(255,255,255,0.04); padding:8px;border-radius:10px; cursor:pointer}
+    .icon-btn:focus{outline:3px solid rgba(124,58,237,0.18)}
+
+    /* mobile */
+    .mobile-menu{display:none}
+
+    /* hero */
+    section.hero{padding:38px 0 80px}
+    .hero-grid{display:grid; grid-template-columns: 1fr 420px; gap:34px; align-items:center; align-content:center;}
+    .eyebrow{display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px; font-size:13px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03);}
+    .hero-title{font-size:42px; line-height:1.03; margin-top:18px; font-weight:800; letter-spacing:-0.6px;}
+    .hero-title .name{background:linear-gradient(90deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .hero-sub{margin-top:16px; color:var(--muted); max-width:62ch}
+    .cta-row{margin-top:22px; display:flex; gap:12px; flex-wrap:wrap}
+    .btn-primary{background:var(--accent-plain); color:white; padding:12px 16px; border-radius:12px; font-weight:700; box-shadow: 0 10px 30px rgba(37,99,235,0.12); border: none; cursor:pointer}
+    .btn-outline{padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.06); color: #cfe9ff; background:transparent; cursor:pointer}
+    .social-list{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+
+    /* portrait card */
+    .card-portrait{border-radius:18px; overflow:hidden; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03); padding:12px; display:flex; flex-direction:column; gap:10px; align-items:center;}
+    .portrait-frame{width:100%; aspect-ratio:1/1; border-radius:12px; overflow:hidden; background:linear-gradient(180deg,#e9f0ff17,#d6f1ff0f); display:grid; place-items:center; }
+    .portrait-frame img{width:100%; height:100%; object-fit:cover; display:block}
+
+    /* panels & grid */
+    section.block{padding:48px 0}
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    .grid-2{display:grid; grid-template-columns: repeat(2, 1fr); gap:18px}
+    .panel{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:14px; border:1px solid rgba(255,255,255,0.03);}
+
+    /* projects */
+    .projects-head{display:flex; justify-content:space-between; align-items:center; gap:18px}
+    .tag-list{display:flex; gap:10px; flex-wrap:wrap}
+    .tag-btn{padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,0.04); background:transparent; cursor:pointer; color:var(--muted)}
+    .tag-btn[aria-pressed="true"]{background: #0b1220; color:white; border-color: transparent; box-shadow: 0 4px 18px rgba(2,6,23,0.5)}
+    .project-grid{display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:18px}
+    .project{border-radius:12px; overflow:hidden; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); display:flex; flex-direction:column; box-shadow: 0 10px 30px rgba(2,6,23,0.45)}
+    .project img{width:100%; height:160px; object-fit:cover; display:block}
+    .project-body{padding:14px; display:flex; flex-direction:column; gap:8px}
+    .project .meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px}
+    .project a.action{display:inline-flex; gap:8px; align-items:center; padding:8px 10px; border-radius:10px; background:var(--accent-plain); color:white; text-decoration:none; font-weight:700}
+
+    /* skills */
+    .skill-chip{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,0.02); color:var(--muted); border:1px solid rgba(255,255,255,0.03)}
+    .skill-bar{background:rgba(255,255,255,0.03); height:12px; border-radius:999px; overflow:hidden}
+    .skill-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--accent1),var(--accent2)); transition:width 900ms cubic-bezier(.2,.9,.2,1)}
+
+    /* timeline */
+    .timeline{position:relative}
+    .timeline:before{content:""; position:absolute; left:18px; top:0; bottom:0; width:2px; background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02))}
+    .timeline-item{position:relative; padding-left:40px; margin-bottom:18px}
+    .timeline-item:before{content:""; position:absolute; left:10px; top:6px; width:16px; height:16px; border-radius:999px; background:linear-gradient(90deg,var(--accent1),var(--accent2)); box-shadow:0 4px 18px rgba(0,0,0,0.4)}
+
+    /* contact */
+    form input, form textarea{width:100%; padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit}
+    .form-actions{display:flex; gap:12px; margin-top:12px; flex-wrap:wrap}
+    .pill{display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.03)}
+
+    /* footer */
+    footer{margin-top:36px; padding:24px 0; text-align:center; color:var(--muted)}
+
+    /* small screens */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr; text-align:center}
+      .mobile-menu{display:block}
+      header nav{display:none}
+      header{margin:10px}
+      .card-portrait{order: -1}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .grid-3{grid-template-columns: 1fr}
+      .grid-2{grid-template-columns:1fr}
+      .portrait-frame{aspect-ratio: 4/3}
+      .hero-title{font-size:34px}
+    }
+
+    /* entrance animations */
+    .reveal{opacity:0; transform: translateY(10px); transition: all 700ms cubic-bezier(.2,.9,.2,1)}
+    .reveal.inview{opacity:1; transform: none}
+    .fade-in{opacity:0; transform: translateY(6px); transition: all 520ms ease-out}
+    .fade-in.inview{opacity:1; transform: none}
+
+    /* focus */
+    .focus-ring:focus{outline:3px solid rgba(99,102,241,0.14); border-radius:10px}
+  </style>
+
+  <!-- Structured data for SEO (uses values mirrored in site-data later) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Parth Pande",
+    "url":"",
+    "jobTitle":"Full-Stack Developer",
+    "sameAs":["https://github.com/Paarth1105","https://www.linkedin.com/in/parth-pande-5a448b225"]
+  }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="container" role="banner" aria-label="Top">
+    <div class="brand" role="presentation">
+      <div class="logo" aria-hidden="true">PP</div>
+      <div>
+        <div style="font-weight:800">Parth Pande</div>
+        <div style="font-size:12px;color:var(--muted)">Full-Stack Developer</div>
+      </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <a href="#about" class="focus-ring">About</a>
+      <a href="#projects" class="focus-ring">Projects</a>
+      <a href="#skills" class="focus-ring">Skills</a>
+      <a href="#contact" class="focus-ring">Contact</a>
+    </nav>
+
+    <div class="controls">
+      <button id="themeToggle" class="icon-btn focus-ring" aria-pressed="false" title="Toggle theme (dark/light)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:block"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="mobileMenuBtn" class="icon-btn mobile-menu focus-ring" aria-expanded="false" aria-controls="mobileMenu" title="Open menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu (initially hidden on desktop) -->
+  <div id="mobileMenu" class="container mobile-menu panel" style="display:none; margin-top:12px;">
+    <nav style="display:flex;flex-direction:column;gap:8px">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <main class="container">
+    <section class="hero" id="home" aria-labelledby="heroHeading">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow reveal" id="availability">Available for opportunities</div>
+          <h1 id="heroHeading" class="hero-title reveal">
+            Hi, I'm <span class="name" id="name">Parth Pande</span><br>
+            <span style="font-weight:600;color:var(--muted);font-size:18px" id="tagline">Full-Stack Developer • UI Engineer • Problem Solver</span>
+          </h1>
+          <p id="heroDesc" class="hero-sub reveal">Computer Science graduate (B.Tech, 2025) with hands-on experience in software development, IoT solutions, and AI/ML applications.</p>
+
+          <div class="social-list reveal" id="socials">
+            <!-- filled dynamically -->
+          </div>
+
+          <div class="cta-row reveal">
+            <a href="#projects" class="btn-primary focus-ring">View Projects</a>
+            <a id="resumeBtn" class="btn-outline focus-ring" download>Download CV</a>
+            <a href="mailto:parthppande@gmail.com" class="btn-outline focus-ring">Contact</a>
+          </div>
+
+          <div style="margin-top:18px;" class="reveal">
+            <div class="pill"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2v6" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <div style="margin-left:8px">
+                <div style="font-weight:700">Software Intern</div>
+                <div style="font-size:12px;color:var(--muted)">S2R2 Technologies Pvt. Ltd</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card-portrait reveal" aria-hidden="false">
+          <div class="portrait-frame" style="width:100%">
+            <img id="avatar" alt="Portrait of Parth Pande" loading="lazy" decoding="async" src="parth.jpg">
+          </div>
+          <div style="width:100%;display:flex;justify-content:space-between;gap:8px">
+            <div style="flex:1;text-align:left">
+              <div style="font-size:13px;color:var(--muted)">Location</div>
+              <div style="font-weight:700">Pune, India</div>
+            </div>
+            <div style="flex:1;text-align:right">
+              <div style="font-size:13px;color:var(--muted)">Experience</div>
+              <div style="font-weight:700">1+ Years</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="block reveal" aria-labelledby="aboutTitle">
+      <div style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:300px">
+          <h2 id="aboutTitle" style="font-size:20px;margin-bottom:10px">About</h2>
+          <p id="aboutText" style="color:var(--muted)">Computer Science graduate (B.Tech, 2025) with hands-on experience in software development, IoT solutions, and AI/ML applications.</p>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr); gap:10px; margin-top:14px" id="stats">
+            <!-- stats filled dynamically -->
+          </div>
+        </div>
+
+        <div style="flex:1.2;min-width:340px; display:grid; gap:12px">
+          <div class="panel">
+            <h3 style="margin-bottom:10px">Skills</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px">
+              <div>
+                <div style="font-weight:700">Languages</div>
+                <div id="skills-languages" style="margin-top:8px"></div>
+              </div>
+              <div>
+                <div style="font-weight:700">Frameworks & Libraries</div>
+                <div id="skills-frameworks" style="margin-top:8px"></div>
+              </div>
+              <div>
+                <div style="font-weight:700">Tools & Platforms</div>
+                <div id="skills-tools" style="margin-top:8px"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-bottom:10px">Experience</h3>
+            <ol class="timeline" id="experience">
+              <!-- items injected -->
+            </ol>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px">
+            <div class="panel">
+              <h3>Education</h3>
+              <ol id="education" style="margin-top:8px"></ol>
+            </div>
+            <div class="panel">
+              <h3>Interests</h3>
+              <div id="interests" style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="block reveal" aria-labelledby="projectsTitle">
+      <div class="projects-head">
+        <h2 id="projectsTitle" style="font-size:20px">Projects</h2>
+        <div class="tag-list" id="tagFilters" role="tablist" aria-label="Project tags"></div>
+      </div>
+
+      <div id="projectGrid" class="project-grid" aria-live="polite" style="margin-top:16px">
+        <!-- projects injected -->
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="block reveal" aria-labelledby="contactTitle">
+      <h2 id="contactTitle" style="font-size:20px">Contact</h2>
+      <div style="margin-top:12px; display:grid; grid-template-columns:1fr 420px; gap:18px; align-items:start">
+        <div class="panel">
+          <p class="reveal">Want to work together? Drop me a message — I typically reply within 24 hours.</p>
+
+          <div style="margin-top:12px">
+            <div style="display:flex; gap:12px; flex-wrap:wrap">
+              <div class="pill"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M21 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="mailto:parthppande@gmail.com" style="margin-left:8px;color:inherit">parthppande@gmail.com</a></div>
+              <div class="pill"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M22 16.92V21a1 1 0 0 1-1.11 1 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2 3.11 1 1 0 0 1 3 2h4.05a1 1 0 0 1 1 .75 12.3 12.3 0 0 0 .7 2.81 1 1 0 0 1-.24 1L7.5 8.5c1.5 3 4.5 6 7.5 7.5l1.9-2.05a1 1 0 0 1 1-.24 12.3 12.3 0 0 0 2.81.7 1 1 0 0 1 .75 1V21z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="tel:+917887575304" style="margin-left:8px;color:inherit">+91 7887575304</a></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <a href="https://github.com/Paarth1105" target="_blank" class="tag-btn" style="margin-right:8px">GitHub</a>
+            <a href="https://www.linkedin.com/in/parth-pande-5a448b225" target="_blank" class="tag-btn">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <form id="contactForm" onsubmit="event.preventDefault(); handleContact();">
+            <input id="c-name" placeholder="Your name" required>
+            <input id="c-email" type="email" placeholder="Your email" required style="margin-top:8px">
+            <input id="c-subject" placeholder="Subject" style="margin-top:8px">
+            <textarea id="c-message" rows="5" placeholder="Tell me about your project..." style="margin-top:8px" required></textarea>
+            <div class="form-actions">
+              <button id="sendBtn" type="submit" class="btn-primary">Send message</button>
+              <a href="#projects" class="btn-outline">See projects</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>© <span id="year"></span> Parth Pande. All rights reserved.</div>
+          <a href="#home" style="color:var(--muted)">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Original site-data JSON (kept unchanged) -->
+  <script id="site-data" type="application/json">
+  {
+    "name": "Parth Pande",
+    "brand": "parth.dev",
+    "tagline": "Full-Stack Developer • UI Engineer • Problem Solver",
+    "resume": "ParthPande_Resume.pdf",
+    "avatar": "parth.jpg",
+    "about": "Computer Science graduate (B.Tech, 2025) with hands-on experience in software development, IoT solutions, and AI/ML applications.",
+    "stats": [
+      { "label": "Years Experience", "value": "1+" },
+      { "label": "Projects", "value": "4" },
+      { "label": "Location", "value": "Pune, Maharashtra" },
+      { "label": "Tech Stack", "value": "Vue.js, Python, C++, SQL" }
+    ],
+    "socials": [
+      { "label": "GitHub", "url": "https://github.com/Paarth1105" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/parth-pande-5a448b225" }
+    ],
+    "skills": {
+      "languages": [
+        { "name": "Python", "level": 90 },
+        { "name": "C++", "level": 85 },
+        { "name": "JavaScript", "level": 80 },
+        { "name": "HTML/CSS", "level": 85 }
+      ],
+      "frameworks": [
+        { "name": "Vue.js", "level": 80 },
+        { "name": "Vuetify", "level": 75 }
+      ],
+      "tools": [
+        { "name": "SQL/PostgresDB", "level": 75 },
+        { "name": "MQTT/HTTP", "level": 70 },
+        { "name": "Git", "level": 85 }
+      ]
+    },
+    "experience": [
+      {
+        "role": "Software Intern",
+        "company": "S2R2 Technologies Pvt. Ltd",
+        "period": "Feb 2025 – Present",
+        "summary": "Worked on Vue.js-based dashboards for real-time machine monitoring.",
+        "highlights": [
+          "Developed dashboards that improved operator efficiency by 25%",
+          "Integrated backend APIs for real-time data visualization",
+          "Enhanced device connectivity and reduced sync delays by 30%"
+        ]
+      }
+    ],
+    "education": [
+      { "degree": "B.Tech in Computer Science", "institution": "Tatyasaheb Kore Institute of Engineering and Technology", "period": "Dec 2021 – June 2025", "details": "GPA: 7.04/10, TCS IHP Courses in AI, ML" },
+      { "degree": "HSC (Class 12th)", "institution": "Vidyamandir Jr. College, Islampur", "period": "2021", "details": "Percentage: 91.33" },
+      { "degree": "SSC (Class 10th)", "institution": "Islampur Highschool, Islampur", "period": "2019", "details": "Percentage: 83.40" }
+    ],
+    "interests": ["Nature Photography", "Trekking", "Reading Books"],
+    "projects": [
+      {
+        "title": "Leak Test UI",
+        "description": "Interactive Vue.js and Vuetify UI for monitoring leak test results in industrial machines with real-time data.",
+        "image": "leak test.jpg",
+        "tags": ["Vue.js", "Vuetify", "MQTTX"],
+        "demo": "https://example.com/leak-test",
+        "repo": "https://github.com/Paarth1105"
+      },
+      {
+        "title": "Agrovision - AI Companion to Farming",
+        "description": "AI-driven crop selection, fertilizer optimization, and disease detection.",
+        "image": "agrovision.jpg",
+        "tags": ["AI", "ML", "Random Forest"],
+        "demo": "https://example.com/agrovision",
+        "repo": "https://github.com/Paarth1105"
+      },
+      {
+        "title": "Helping Hand Web Application",
+        "description": "Web platform for NGOs to manage donations and distribution with transparency.",
+        "image": "ngo.webp",
+        "tags": ["HTML", "CSS", "Node.js", "Python"],
+        "demo": "https://example.com/helping-hand",
+        "repo": "https://github.com/Paarth1105"
+      },
+      {
+        "title": "Mini Voting Machine",
+        "description": "C-based system for counting votes in small-scale elections.",
+        "image": "vote.jpg",
+        "tags": ["C", "File Handling"],
+        "demo": "https://example.com/voting-machine",
+        "repo": "https://github.com/Paarth1105"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Scripts (single file) -->
+  <script>
+    /* ---------------------------
+       Utility & DOM helpers
+       --------------------------- */
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+    const raw = $('#site-data');
+    const data = raw ? JSON.parse(raw.textContent) : {};
+
+    // Safe encode for image filenames (handles spaces)
+    const safeSrc = (s) => s ? encodeURI(s) : '';
+
+    /* ---------------------------
+       Fill static content
+       --------------------------- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+    if (data.name) $('#name').textContent = data.name;
+    if (data.tagline) $('#tagline').textContent = data.tagline;
+    if (data.about) $('#heroDesc').textContent = data.about;
+    if (data.resume) { $('#resumeBtn').href = data.resume; $('#resumeBtn').setAttribute('download', ''); }
+
+    // avatar
+    if (data.avatar) {
+      const avatar = $('#avatar');
+      avatar.src = safeSrc(data.avatar);
+      avatar.alt = `Portrait of ${data.name || 'Profile'}`;
+    }
+
+    // socials
+    if (Array.isArray(data.socials)) {
+      const socials = data.socials.map(s => {
+        const icon = s.label.toLowerCase().includes('github') ? `<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.49 0-.24-.01-.87-.01-1.71-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.54 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.28.1-2.66 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0112 6.8c.85.004 1.71.115 2.51.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.66.64.7 1.03 1.6 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.93.68 1.88 0 1.36-.01 2.46-.01 2.8 0 .27.16.59.67.49A10 10 0 0022 12c0-5.52-4.48-10-10-10z" fill="currentColor"/></svg>` :
+                   s.label.toLowerCase().includes('linkedin') ? `<svg width="16" height="16" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-14h4v2.3a4 4 0 013.5-2zM2 9h4v13H2zM4 2a2 2 0 110 4 2 2 0 010-4z" fill="currentColor"/></svg>` :
+                   `<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2v6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        return `<a class="tag-btn focus-ring" href="${s.url}" target="_blank" rel="noreferrer">${icon}<span style="margin-left:8px">${s.label}</span></a>`;
+      }).join('');
+      $('#socials').innerHTML = socials;
+    }
+
+    // stats
+    if (Array.isArray(data.stats)) {
+      $('#stats').innerHTML = data.stats.map(s => `<div style="background:transparent;border-radius:10px;padding:8px"><div style="font-weight:700;font-size:18px">${s.value}</div><div style="color:var(--muted);font-size:13px">${s.label}</div></div>`).join('');
+    }
+
+    /* ---------------------------
+       Skills (bars)
+       --------------------------- */
+    function createSkillBar(name, level){
+      const pct = Math.max(0, Math.min(100, level || 0));
+      return `<div style="margin-bottom:8px">
+               <div style="display:flex;justify-content:space-between;font-size:13px"><span>${name}</span><span style="color:var(--muted)">${pct}%</span></div>
+               <div class="skill-bar" aria-hidden="true"><div class="skill-fill" data-target="${pct}"></div></div>
+              </div>`;
+    }
+    if (data.skills){
+      if (Array.isArray(data.skills.languages)) $('#skills-languages').innerHTML = data.skills.languages.map(s=>createSkillBar(s.name, s.level)).join('');
+      if (Array.isArray(data.skills.frameworks)) $('#skills-frameworks').innerHTML = data.skills.frameworks.map(s=>createSkillBar(s.name, s.level)).join('');
+      if (Array.isArray(data.skills.tools)) $('#skills-tools').innerHTML = data.skills.tools.map(s=>createSkillBar(s.name, s.level)).join('');
+    }
+
+    /* ---------------------------
+       Timeline (experience)
+       --------------------------- */
+    if (Array.isArray(data.experience) && $('#experience')){
+      $('#experience').innerHTML = data.experience.map(e => {
+        const bullets = (e.highlights || []).map(h => `<li style="color:var(--muted)">${h}</li>`).join('');
+        return `<li class="timeline-item"><div style="font-weight:700">${e.role}</div><div style="font-size:13px;color:var(--muted)">${e.company} • ${e.period}</div><p style="margin-top:8px">${e.summary}</p><ul style="margin-top:8px">${bullets}</ul></li>`;
+      }).join('');
+    }
+
+    /* ---------------------------
+       Education & interests
+       --------------------------- */
+    if (Array.isArray(data.education) && $('#education')){
+      $('#education').innerHTML = data.education.map(ed => `<li><div style="font-weight:700">${ed.degree}</div><div style="font-size:13px;color:var(--muted)">${ed.institution} • ${ed.period}</div><div style="margin-top:6px;color:var(--muted)">${ed.details}</div></li>`).join('');
+    }
+    if (Array.isArray(data.interests) && $('#interests')){
+      $('#interests').innerHTML = data.interests.map(i => `<span class="skill-chip">${i}</span>`).join('');
+    }
+
+    /* ---------------------------
+       Projects + Tag Filters
+       --------------------------- */
+    function projectCard(p){
+      const img = safeSrc(p.image);
+      const tags = (p.tags || []).map(t => `<span style="font-size:12px;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);color:var(--muted)">${t}</span>`).join(' ');
+      return `<article class="project" tabindex="0" role="article">
+        <img src="${img}" alt="${p.title} screenshot" loading="lazy">
+        <div class="project-body">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">${p.title}</div>
+            <div style="font-size:13px;color:var(--muted)">${p.tags ? p.tags.join(', ') : ''}</div>
+          </div>
+          <div style="color:var(--muted);font-size:14px;margin-top:6px">${p.description}</div>
+          <div class="meta" style="margin-top:10px">
+            <a class="action" href="${p.demo}" target="_blank" rel="noreferrer">Live</a>
+            <a class="action" href="${p.repo}" target="_blank" rel="noreferrer" style="background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04);font-weight:700">Source</a>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    if (Array.isArray(data.projects) && $('#projectGrid') && $('#tagFilters')){
+      const projects = data.projects;
+      // gather unique tags
+      const tagSet = new Set(projects.flatMap(p => p.tags || []));
+      const tags = ['All', ...Array.from(tagSet)];
+      $('#tagFilters').innerHTML = tags.map((t,i)=>`<button class="tag-btn" data-tag="${t}" aria-pressed="${i===0}" ${i===0? 'autofocus' : ''}>${t}</button>`).join('');
+      function renderProjects(tag){
+        let filtered = tag === 'All' ? projects : projects.filter(p => (p.tags||[]).includes(tag));
+        $('#projectGrid').innerHTML = filtered.length ? filtered.map(projectCard).join('') : `<div style="color:var(--muted)">No projects found for “${tag}”</div>`;
+        requestAnimationFrame(()=>observeInView()); // refresh reveal
+      }
+      renderProjects('All');
+
+      // click handler + keyboard navigation
+      $('#tagFilters').addEventListener('click', (ev)=>{
+        const btn = ev.target.closest('button[data-tag]');
+        if(!btn) return;
+        const tag = btn.dataset.tag;
+        $$('#tagFilters button').forEach(b => b.setAttribute('aria-pressed','false'));
+        btn.setAttribute('aria-pressed','true');
+        renderProjects(tag);
+      });
+      $('#tagFilters').addEventListener('keydown', (ev)=>{
+        const btns = $$('#tagFilters button');
+        let idx = btns.indexOf(document.activeElement);
+        if(idx === -1) idx = 0;
+        if(ev.key === 'ArrowRight') { btns[(idx+1)%btns.length].focus(); ev.preventDefault();}
+        if(ev.key === 'ArrowLeft') { btns[(idx-1+btns.length)%btns.length].focus(); ev.preventDefault();}
+      });
+    }
+
+    /* ---------------------------
+       Contact form (mailto fallback)
+       --------------------------- */
+    function handleContact(){
+      const name = $('#c-name').value.trim();
+      const email = $('#c-email').value.trim();
+      const subject = $('#c-subject').value.trim() || 'Website contact';
+      const message = $('#c-message').value.trim();
+      if(!name || !email || !message) {
+        alert('Please fill name, email and message.');
+        return;
+      }
+      const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${encodeURIComponent(message)}`;
+      window.location.href = `mailto:parthppande@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    }
+
+    window.handleContact = handleContact;
+
+    /* ---------------------------
+       Theme toggle & persistence
+       --------------------------- */
+    const themeToggle = $('#themeToggle');
+    function applyTheme(mode){
+      if(mode === 'light') {
+        document.documentElement.style.setProperty('--bg','#f8fafc');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.color = '#0b1220';
+      } else {
+        document.documentElement.style.removeProperty('--bg');
+        document.documentElement.style.removeProperty('--card');
+        document.documentElement.style.color = '';
+      }
+      localStorage.setItem('site-theme', mode);
+      themeToggle.setAttribute('aria-pressed', mode==='dark' ? 'true' : 'false');
+    }
+    (function initTheme(){
+      const saved = localStorage.getItem('site-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const mode = saved || (prefersDark ? 'dark' : 'light');
+      applyTheme(mode);
+    })();
+    themeToggle.addEventListener('click', ()=>{
+      const cur = localStorage.getItem('site-theme') || 'dark';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    /* ---------------------------
+       Mobile menu toggle
+       --------------------------- */
+    const mobileBtn = $('#mobileMenuBtn');
+    const mobileMenu = $('#mobileMenu');
+    if(mobileBtn && mobileMenu){
+      mobileBtn.addEventListener('click', ()=>{
+        const open = mobileMenu.style.display === 'block';
+        mobileMenu.style.display = open ? 'none' : 'block';
+        mobileBtn.setAttribute('aria-expanded', String(!open));
+      });
+    }
+
+    /* ---------------------------
+       Reveal animations + skill bars via IntersectionObserver
+       --------------------------- */
+    const revealEls = $$('.reveal');
+    const skillFills = $$('.skill-fill');
+
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('inview');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.12});
+
+    function observeInView(){
+      $$('.reveal').forEach(e => revealObserver.observe(e));
+    }
+    observeInView();
+
+    // animate skill fills when in view
+    const skillObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const fills = entry.target.querySelectorAll('.skill-fill') || [];
+          fills.forEach(f => {
+            const t = +f.getAttribute('data-target') || 0;
+            f.style.width = t + '%';
+          });
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.2});
+
+    // observe the parent skill containers
+    ['#skills-languages','#skills-frameworks','#skills-tools'].forEach(sel=>{
+      const el = $(sel);
+      if(el) skillObserver.observe(el);
+    });
+
+    /* ---------------------------
+       In-view observer for dynamically added project cards
+       --------------------------- */
+    function observeInView() {
+      const nodes = $$('.reveal');
+      nodes.forEach(n => revealObserver.observe(n));
+      // project cards fade-in
+      const cards = $$('.project');
+      cards.forEach(c=>{
+        if(!c.classList.contains('inview')){
+          revealObserver.observe(c);
+        }
+      });
+    }
+
+    // run once after content injection
+    setTimeout(()=>{ observeInView(); }, 400);
+
+    /* ---------------------------
+       Accessibility: keyboard jump to main content
+       --------------------------- */
+    document.addEventListener('keyup', e=>{
+      if(e.key === 'Escape'){
+        if(mobileMenu && mobileMenu.style.display === 'block'){
+          mobileMenu.style.display = 'none';
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+
+    /* ---------------------------
+       When lucide loads, create icons for any placeholders
+       --------------------------- */
+    window.addEventListener('load', ()=>{
+      try { if(window.lucide) lucide.createIcons(); } catch(e){}
+      // final reveal
+      setTimeout(()=>{ $$('.reveal').forEach(el => el.classList.add('inview')); }, 300);
+    });
+  </script>
+</body>
+</html>

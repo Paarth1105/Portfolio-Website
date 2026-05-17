@@ -1,0 +1,16 @@
+{
+  "name": "Parth Pande",
+  "tagline": "Full Stack Developer",
+  "projects": [
+    {
+      "title": "Leak Test UI",
+      "description": "A modern UI for leak testing systems with real-time data visualization.",
+      "link": "#"
+    },
+    {
+      "title": "Portfolio Website",
+      "description": "My personal portfolio with dynamic content loading.",
+      "link": "#"
+    }
+  ]
+}
